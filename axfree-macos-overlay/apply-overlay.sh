@@ -15,7 +15,9 @@ cp -f "$SCRIPT_DIR/web/src/styles/axfree-macos.css" "$TARGET_DIR/web/src/styles/
 mkdir -p "$TARGET_DIR/web/src/components/axfree" "$TARGET_DIR/web/public/axfree"
 cp -f "$SCRIPT_DIR/web/src/components/axfree/"*.tsx "$TARGET_DIR/web/src/components/axfree/"
 cp -f "$SCRIPT_DIR/web/public/axfree/"*.webp "$TARGET_DIR/web/public/axfree/"
-cp -f "$SCRIPT_DIR/web/public/_redirects" "$TARGET_DIR/web/public/_redirects"
+if [ -f "$SCRIPT_DIR/web/public/_redirects" ]; then
+  cp -f "$SCRIPT_DIR/web/public/_redirects" "$TARGET_DIR/web/public/_redirects"
+fi
 
 INDEX_CSS="$TARGET_DIR/web/src/styles/index.css"
 if ! grep -q "axfree-macos.css" "$INDEX_CSS"; then
